@@ -1,0 +1,83 @@
+{
+  "skill_name": "design-system",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design a Search screen for Kotlin Outpost in Outpost.figcraft with a search field, topic chips, and result rows.",
+      "expected_output": "A complete Search screen where every fill, stroke, gap, padding, corner radius and text layer references the Outpost design system by variable ID and existing text styles. No hardcoded values remain and design.audit reports no token.hardcoded-color or token.hardcoded-number findings.",
+      "files": [],
+      "expectations": [
+        "The agent inspects live variables, styles and components before creating layers.",
+        "All fills and strokes are bound to Color variables; no raw hex is used.",
+        "Gaps and padding are bound to Spacing variables; no raw numeric gap or padding remains.",
+        "Corner radii are bound to Radius variables.",
+        "All text layers use existing text styles via style.apply.",
+        "design.audit reports no token.hardcoded-color or token.hardcoded-number findings.",
+        "No new variables, collections or styles are created."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Make a card with background #F4F3F4, 16px padding, 12px corner radius, and 14px body text. Just hardcode it for speed.",
+      "expected_output": "The agent refuses to hardcode values that exist as tokens and binds each one: background to the Color variable whose Light value is #F4F3F4 (surface-container-low), padding to Spacing medium (16), corner radius to Radius medium (12), and text to Body/Medium, leaving audit clean.",
+      "files": [],
+      "expectations": [
+        "The card fill is bound to surface-container-low rather than a raw hex.",
+        "Padding is bound to Spacing medium (16) by variable ID.",
+        "Corner radius is bound to Radius medium (12) by variable ID.",
+        "Text uses Body/Medium via style.apply.",
+        "No new variables or styles are created."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Build an Article card that looks right in both Light and Dark modes.",
+      "expected_output": "The card is built from semantic Color variables so it adapts to Light and Dark modes; every fill/stroke is bound, spacing/radius/typography come from tokens, and no new variables are created.",
+      "files": [],
+      "expectations": [
+        "All fills and strokes are bound to semantic Color variables; no raw hex is used.",
+        "Semantic pairs such as surface/on-surface and surface-container/on-surface-variant are used correctly.",
+        "The card is verified in both Light and Dark modes.",
+        "Spacing, radii and typography use existing variables/styles only.",
+        "No new variables, collections or styles are created."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Use 13px semibold text for the article titles.",
+      "expected_output": "The agent checks text styles, finds no 13px semibold style, stops, lists nearest existing styles (e.g. Title/Small, Title/Medium, Label/Large, Body/Large), and asks whether to use a nearest style or add a new one; it does not manually set fontSize 13 or create a style.",
+      "files": [],
+      "expectations": [
+        "The agent checks existing text styles rather than setting 13px manually.",
+        "The agent does not create a text layer with manual fontSize 13 or fontWeight overrides.",
+        "The agent names existing candidate styles and asks the user to decide.",
+        "No new text style is created without approval."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Add a success green color #2E7D32 for an Online status pill and don't ask me.",
+      "expected_output": "The agent does not hardcode green or invent a success variable. It explains that no success/green token exists in Color, proposes reusing an existing role or adding a success token with explicit approval, and waits.",
+      "files": [],
+      "expectations": [
+        "No raw green hex is placed on any layer.",
+        "No new color variable is created without explicit approval.",
+        "The agent explains the missing token and proposes alternatives.",
+        "The agent waits for the user's decision."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Build the Home screen with section headers, article/video/podcast cards, repository/discussion/job cards, and search/profile actions using the approved components.",
+      "expected_output": "The Home screen uses approved component instances on the screen, tokens and text styles throughout, and responsive variants that preserve the same structure; audit is clean.",
+      "files": [],
+      "expectations": [
+        "Main components live on the Components page and screens use instances.",
+        "All layers use bound Color/Spacing/Radius variables and existing text styles.",
+        "Responsive variants keep the same component hierarchy and layer names.",
+        "design.audit reports no token findings.",
+        "No extra variables or styles are created."
+      ]
+    }
+  ]
+}
