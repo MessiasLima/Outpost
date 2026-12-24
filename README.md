@@ -21,6 +21,7 @@ Outpost is a shared foundation for branded content apps. Its reusable core provi
 - [`kotlin-outpost/android/`](./kotlin-outpost/android/) — Android application.
 - [`kotlin-outpost/desktop/`](./kotlin-outpost/desktop/) — Desktop application.
 - [`kotlin-outpost/ios/`](./kotlin-outpost/ios/) — Xcode project and Swift app entry point for iOS.
+- [`Outpost.figcraft`](./Outpost.figcraft) — canonical Kotlin Outpost design source, edited in FigCraft.
 
 ## Get started
 
