@@ -27,4 +27,4 @@ This separation makes it easier to evolve Outpost as a white-label product: shar
 
 ## Design
 
-The design is being created on https://app.paper.design/file/01KX679ZGN7DVPFYHXGAPTDE0K/1-0
+The canonical design source is [`Outpost.figcraft`](../../Outpost.figcraft), edited in FigCraft and styled with the shared Outpost design system (variables, typography, and components defined in the file).
